@@ -1,11 +1,20 @@
+<div align="center">
+
 # 🛡️ Kiro AntiScam
 
-> **Hackathon:** AWS x Código Facilito — Kiro, Reto 3: Agentes Especializados
-> **Equipo:** 3 personas · **Timeline:** 20–27 julio 2026
+**Asistente de WhatsApp que detecta estafas en segundos**
 
-Asistente de WhatsApp que ayuda a personas en LATAM a **detectar estafas** en segundos. El usuario reenvía un mensaje, captura o link sospechoso y recibe un veredicto rápido con evidencia y recomendaciones, todo en español.
+[![Hackathon](https://img.shields.io/badge/Hackathon-AWS%20×%20Código%20Facilito-FF9900?style=flat-square&logo=amazonaws&logoColor=white)](https://aws.amazon.com)
+[![Kiro](https://img.shields.io/badge/Kiro-Reto%203%20—%20Agentes%20Especializados-6B21A8?style=flat-square)](https://kiro.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![AWS CDK](https://img.shields.io/badge/AWS%20CDK-FF9900?style=flat-square&logo=amazonaws&logoColor=white)](https://aws.amazon.com/cdk/)
+[![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
 > ⚠️ Los veredictos son **orientativos**, no asesoramiento bancario, legal ni de seguridad.
+
+</div>
 
 ---
 
@@ -24,6 +33,39 @@ Asistente de WhatsApp que ayuda a personas en LATAM a **detectar estafas** en se
 ---
 
 ## Arquitectura
+
+<div align="center">
+
+```mermaid
+flowchart LR
+    U[📱 Usuario WhatsApp] -->|Envía mensaje| K[Kapso API]
+    K -->|Webhook POST| GW[AWS API Gateway]
+    GW -->|Autentica firma| WH[Lambda Webhook]
+    WH -->|Pseudonimiza + Redacta| SQS[SQS Queue]
+    SQS -->|Consume| LP[Lambda Processor]
+    LP -->|Rules + VT + RAG + Bedrock| AP[Analysis Pipeline]
+    AP -->|Veredicto| LP
+    LP -->|Responde| K
+    K -->|Resultado| U
+
+    subgraph AWS Cloud
+        GW
+        WH
+        SQS
+        LP
+        AP
+        DDB[(DynamoDB<br/>Consent + Idempotencia)]
+        SM[(Secrets Manager)]
+        CW[(CloudWatch<br/>Logs + Alarms)]
+    end
+
+    WH -.-> DDB
+    LP -.-> DDB
+    LP -.-> SM
+    LP -.-> CW
+```
+
+</div>
 
 ```
 WhatsApp ──→ Kapso ──→ API Gateway ──→ LambdaWebhook ──→ SQS ──→ LambdaProcessor ──→ Kapso ──→ WhatsApp
@@ -244,17 +286,17 @@ Detalle completo en [`infra/README.md`](infra/README.md).
 
 ---
 
-## Equipo
+## 👥 Equipo
 
 | Rol | Integrante |
 |---|---|
-| Kapso / Infra / Agent pipeline | [xxgeoremixxx](https://github.com/xxgeoremixxx) |
-| Análisis / Detección / URLs | [darksidesad](https://github.com/darksidesad) |
-| Landing page / Frontend | [darksidesad](https://github.com/darksidesad) |
-| Fork y mantenimiento | [fxckcode](https://github.com/fxckcode) |
+| 🔧 Kapso / Infra / Agent pipeline | [![xxgeoremixxx](https://img.shields.io/badge/xxgeoremixxx-181717?style=flat-square&logo=github)](https://github.com/xxgeoremixxx) |
+| 🕵️ Análisis / Detección / URLs | [![darksidesad](https://img.shields.io/badge/darksidesad-181717?style=flat-square&logo=github)](https://github.com/darksidesad) |
+| 🎨 Landing page / Frontend | [![darksidesad](https://img.shields.io/badge/darksidesad-181717?style=flat-square&logo=github)](https://github.com/darksidesad) |
+| 🚀 Fork y mantenimiento | [![fxckcode](https://img.shields.io/badge/fxckcode-181717?style=flat-square&logo=github)](https://github.com/fxckcode) |
 
 ---
 
-## Licencia
+## 📜 Licencia
 
-MIT
+MIT — Hecho con 💙 para la comunidad LATAM durante el hackathon AWS × Código Facilito.
